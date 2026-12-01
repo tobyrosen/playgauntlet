@@ -1,13 +1,15 @@
 import importlib.util
 import unittest
 from pathlib import Path
-
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def load_module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load {name} from {path}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -56,16 +58,12 @@ class GauntletSmokeTests(unittest.TestCase):
         self.assertEqual(result["verdict"], "missed")
 
     def test_token_auth_gate(self):
-        old_token = app.TOKEN
-        try:
-            app.TOKEN = ""
+        with patch.object(app, "TOKEN", ""):
             self.assertTrue(app.authed("/"))
 
-            app.TOKEN = "secret"
+        with patch.object(app, "TOKEN", "secret"):
             self.assertTrue(app.authed("/?t=secret"))
             self.assertFalse(app.authed("/"))
-        finally:
-            app.TOKEN = old_token
 
 
 if __name__ == "__main__":
