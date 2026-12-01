@@ -1,17 +1,17 @@
 # Gauntlet
 
-[![Release](https://img.shields.io/github/v/release/tobyrosen/playgauntlet?sort=semver&display_name=tag&label=release&style=flat-square)](https://github.com/tobyrosen/playgauntlet/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/tobyrosen/playgauntlet/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/tobyrosen/playgauntlet/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/tobyrosen/playgauntlet?label=license&style=flat-square)](LICENSE) [![Type](https://img.shields.io/badge/type-standalone--software-3776ab?style=flat-square)](#) [![Language](https://img.shields.io/github/languages/top/tobyrosen/playgauntlet?style=flat-square)](https://github.com/tobyrosen/playgauntlet)
+[![Release](https://img.shields.io/github/v/release/tobyrosen/playgauntlet?sort=semver&display_name=tag&label=release&style=flat-square)](https://github.com/tobyrosen/playgauntlet/releases/latest) [![CI](https://img.shields.io/github/actions/workflow/status/tobyrosen/playgauntlet/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/tobyrosen/playgauntlet/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/tobyrosen/playgauntlet?label=license&style=flat-square)](LICENSE) [![Type](https://img.shields.io/badge/type-standalone--software-3776ab?style=flat-square)](#identity) [![Language](https://img.shields.io/github/languages/top/tobyrosen/playgauntlet?style=flat-square)](https://github.com/tobyrosen/playgauntlet)
 
 A gamified daily retrieval-practice study app. The exam is the final boss. Each correct recall chips its health down.
 
 ## Identity
 
-| Field | Value |
-|---|---|
-| What | A Python stdlib HTTP service, single-page `index.html` app, and JSON item bank for Daily Boss Run retrieval practice. |
-| For | Learners drilling certification or exam material with spaced recall, explain-back grading, and a local-first mobile UI. |
-| Type | standalone-software |
-| Status | experimental |
+| Field  | Value                                                                                                                   |
+| ------ | ----------------------------------------------------------------------------------------------------------------------- |
+| What   | A Python stdlib HTTP service, single-page `index.html` app, and JSON item bank for Daily Boss Run retrieval practice.   |
+| For    | Learners drilling certification or exam material with spaced recall, explain-back grading, and a local-first mobile UI. |
+| Type   | standalone-software                                                                                                     |
+| Status | experimental                                                                                                            |
 
 ## The Daily Boss Run
 
@@ -30,7 +30,7 @@ What Gauntlet deliberately avoids: time-based XP, hearts/lives that punish learn
 
 ## Running
 
-```
+```sh
 python3 app.py
 ```
 
@@ -38,13 +38,13 @@ Open `http://localhost:8090` (or the Tailscale/LAN address of the machine runnin
 
 ### Environment variables
 
-| Variable | Default | Description |
-|---|---|---|
-| `GAUNTLET_PORT` | `8090` | Port to bind |
-| `OLLAMA_API_KEY` | *(required for AI grading)* | API key for the OpenAI-compatible grading endpoint |
-| `OLLAMA_BASE_URL` | `https://ollama.com/v1/chat/completions` | Grading endpoint base URL |
-| `GAUNTLET_GRADER_MODEL` | `gpt-oss:120b` | Model used to grade free-text explain-back answers |
-| `GAUNTLET_TOKEN` | *(unset = open)* | Optional shared secret; if set, the page requires `?t=<token>` in the URL |
+| Variable                | Default                                  | Description                                                               |
+| ----------------------- | ---------------------------------------- | ------------------------------------------------------------------------- |
+| `GAUNTLET_PORT`         | `8090`                                   | Port to bind                                                              |
+| `OLLAMA_API_KEY`        | _(required for AI grading)_              | API key for the OpenAI-compatible grading endpoint                        |
+| `OLLAMA_BASE_URL`       | `https://ollama.com/v1/chat/completions` | Grading endpoint base URL                                                 |
+| `GAUNTLET_GRADER_MODEL` | `gpt-oss:120b`                           | Model used to grade free-text explain-back answers                        |
+| `GAUNTLET_TOKEN`        | _(unset = open)_                         | Optional shared secret; if set, the page requires `?t=<token>` in the URL |
 
 AI grading is used only for `explain`-format items (free-text "explain it in your own words"). If `OLLAMA_API_KEY` is not set, or if the grading endpoint is slow/unavailable, the server falls back instantly to a keyword-overlap heuristic so the loop never stalls.
 
@@ -60,9 +60,7 @@ The item bank is content-agnostic. The first deck covers the **Claude Certified 
     "name": "...",
     "format": "...",
     "passing": "...",
-    "domains": [
-      { "id": "D1", "name": "Domain name", "weight": 0.27 }
-    ]
+    "domains": [{ "id": "D1", "name": "Domain name", "weight": 0.27 }]
   },
   "items": [
     {
@@ -93,6 +91,7 @@ The item bank is content-agnostic. The first deck covers the **Claude Certified 
 ```
 
 Item formats:
+
 - `mcq` — multiple choice, tap the right option
 - `spot` — "spot the wrong one" (three true, one false)
 - `recall` — type the answer; checked against the `accept` list
