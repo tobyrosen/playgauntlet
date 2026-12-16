@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.0](https://github.com/tobyrosen/playgauntlet/compare/v0.1.0...v0.2.0) (2026-12-01)
+
+
+### Features
+
+* **mirror:** sync playgauntlet from 2026-09-27 ([f525fd3](https://github.com/tobyrosen/playgauntlet/commit/f525fd3a1d487dc748c561f3bd73098d83a153e2))
+
+
+### Fixes
+
+* sanitize public packaging references ([1b310cd](https://github.com/tobyrosen/playgauntlet/commit/1b310cd18872de63abb50fe70a39c8b169750019))
+
 ## 0.1.0 (2026-07-02)
 
 ### Features
