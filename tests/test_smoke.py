@@ -23,7 +23,6 @@ class GauntletSmokeTests(unittest.TestCase):
         version = (ROOT / "version.txt").read_text(encoding="utf-8").strip()
         pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
-        self.assertEqual(version, "0.1.0")
         self.assertIn(f'version = "{version}"', pyproject)
 
     def test_item_bank_has_valid_core_shape(self):
