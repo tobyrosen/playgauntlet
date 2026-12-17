@@ -163,7 +163,7 @@ def ai_grade(prompt: str, user_text: str, answer: str, rubric: list[str]) -> dic
             data = json.loads(r.read())
         content = data["choices"][0]["message"].get("content") or ""
         m = re.search(r"\{[\s\S]*\}", content)
-        parsed = json.loads(m.group(0)) if m else {}
+        parsed = json.loads(m.group(0) if m else content)
         verdict = parsed.get("verdict", "partial")
         if verdict not in ("nailed", "partial", "missed"):
             verdict = "partial"
