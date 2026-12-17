@@ -58,6 +58,19 @@ class GradingRequestTests(unittest.TestCase):
         with patch.object(app, "OLLAMA_URL", url):
             return app.ai_grade("Prompt", "My answer", "Reference", ["point"])
 
+    def test_non_json_grader_content_falls_back_to_heuristic(self):
+        body = {"choices": [{"message": {"content": "I cannot grade this answer."}}]}
+        response = GradingResponse(
+            BytesIO(json.dumps(body).encode()), Message(), self.endpoint, 200
+        )
+        with patch.object(
+            urllib.request.HTTPSHandler, "https_open", return_value=response
+        ):
+            result = self.grade(self.endpoint)
+
+        self.assertEqual(result["grader"], "heuristic")
+        self.assertFalse(result["correct"])
+
     def test_http_and_https_endpoints_receive_authorization(self):
         for scheme in ("http", "https"):
             with self.subTest(scheme=scheme):
