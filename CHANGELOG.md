@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/tobyrosen/playgauntlet/compare/v0.2.0...v0.2.1) (2026-12-17)
+
+
+### Fixes
+
+* proactive bug fix with regression test ([#7](https://github.com/tobyrosen/playgauntlet/issues/7)) ([abc0f15](https://github.com/tobyrosen/playgauntlet/commit/abc0f15eb3452ac6a0ec81be0e9035142352c429))
+
 ## [0.2.0](https://github.com/tobyrosen/playgauntlet/compare/v0.1.0...v0.2.0) (2026-12-01)
 
 
